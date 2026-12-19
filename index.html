@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f3524">
+<title>Navidad · Compra y menús</title>
+<meta name="claude:search" content="Lista de la compra de Navidad con casillas y anotaciones, y menús separados de Nochebuena y Navidad con recetas, ingredientes compartidos y fotos de los platos, además de una lista de regalos por grupos de personas. Tema navideño verde y rojo con nieve. Parecido a una app de lista de compras o recetas.">
+<style>
+:root{--pine:#0f3524;--pine2:#1b5238;--holly:#b3202a;--gold:#d9ad4b;--snow:#f3f7f3;--ink:#17261e;--mut:#5d6f64;--line:#d5e0d8}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.45 Georgia,"Iowan Old Style",serif;color:var(--ink);background:var(--pine) radial-gradient(circle at 20% 0,#1d5a3d 0,var(--pine) 55%) fixed;padding:env(safe-area-inset-top) 0 calc(24px + env(safe-area-inset-bottom))}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.snow i{position:absolute;top:-20px;color:#fff;opacity:.55;font-style:normal;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(105vh) rotate(180deg)}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}}
+header,main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:0 14px}
+header{padding-top:16px;color:#fff}
+h1{margin:0;font-size:28px;letter-spacing:.2px;font-weight:700}
+h1 small{display:block;font-size:14px;font-weight:400;color:var(--gold);font-style:italic}
+.bar{height:10px;border-radius:9px;background:#ffffff26;margin:12px 0 4px;overflow:hidden}
+.bar b{display:block;height:100%;background:repeating-linear-gradient(45deg,var(--holly) 0 10px,#fff 10px 20px);transition:width .3s}
+.cnt{font-size:13px;color:#cfe3d6}
+nav{display:flex;gap:6px;margin:12px 0;position:sticky;top:0;z-index:5;padding:6px 0;background:linear-gradient(var(--pine) 70%,transparent)}
+nav button{flex:1;padding:8px 2px;border:2px solid var(--gold);background:transparent;color:#fff;border-radius:12px;font:inherit;font-size:12px;line-height:1.25}
+nav button.on{background:var(--gold);color:var(--pine);font-weight:700}
+.card{background:var(--snow);border-radius:16px;padding:12px 14px;margin-bottom:12px;box-shadow:0 3px 0 #0003}
+.card h2{margin:0 0 6px;font-size:18px;color:var(--holly);display:flex;justify-content:space-between;align-items:center}
+.card h2 span{font-size:12px;color:var(--mut);font-weight:400}
+ul{list-style:none;margin:0;padding:0}
+.it{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:7px 0;border-top:1px dashed var(--line)}
+.it:first-child{border-top:0}
+.it label{flex:1;display:flex;align-items:center;gap:10px;min-width:60%}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:26px;height:26px;border:2px solid var(--pine2);border-radius:8px;background:#fff;flex:none;display:grid;place-items:center}
+input[type=checkbox]:checked{background:var(--pine2)}
+input[type=checkbox]:checked::after{content:"✓";color:#fff;font-size:17px;line-height:1}
+.done .tx{text-decoration:line-through;color:var(--mut)}
+.chip{font-size:12px;background:#e6f0e8;color:var(--pine2);border-radius:20px;padding:1px 8px}
+.ic{border:0;background:none;font-size:20px;color:var(--mut);padding:2px 8px}
+.nt{flex-basis:100%;font-size:13px;color:#7a5a12;background:#fbf1d6;border-radius:8px;padding:3px 8px;margin:0 0 2px 36px}
+.hide{display:flex;justify-content:flex-end;color:#fff;font-size:14px;gap:8px;align-items:center;margin-bottom:8px}
+form{display:flex;gap:6px;flex-wrap:wrap}
+input[type=text],select,textarea{font:inherit;font-size:16px;padding:9px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);flex:1;min-width:0}
+.btn{font:inherit;border:0;border-radius:10px;padding:9px 14px;background:var(--holly);color:#fff;font-weight:700}
+.btn.s{background:#e6f0e8;color:var(--pine2);font-weight:400;font-size:14px;padding:7px 10px}
+.add{background:#ffffff1c;box-shadow:none}
+.add h2{color:var(--gold)}
+.pic{width:100%;aspect-ratio:4/3;border-radius:12px;object-fit:cover;display:block;margin-bottom:8px;background:#e6f0e8}
+.ph{display:grid;place-items:center;color:var(--mut);font-size:14px;border:2px dashed var(--line);background:#fff;width:100%;aspect-ratio:5/2;border-radius:12px;margin-bottom:8px}
+.desc{color:var(--mut);margin:0 0 6px;font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tip{color:#d6e8dc;font-size:13px;margin:0 0 10px}
+.gen{margin-top:6px}
+.rec{margin:0 0 8px;background:#fbf1d6;border-radius:10px;padding:8px 10px}.rec summary{font-weight:700;color:#7a5a12}.rec div{white-space:pre-wrap;margin-top:6px;font-size:15px}
+.card h2 span{display:flex;align-items:center}.card h2 span .ic{font-size:18px;padding:2px 6px}
+#dlg{position:fixed;inset:0;background:#000a;display:grid;place-items:center;z-index:20;padding:16px}#dlg[hidden]{display:none}.dbox{background:var(--snow);border-radius:16px;padding:16px;width:100%;max-width:420px}.dbox p{margin:0 0 10px}.dbox input{width:100%;margin-bottom:10px}.dbt{display:flex;gap:8px;justify-content:flex-end}
+</style></head><body>
+<div class="snow" id="snow"></div>
+<header><h1>🎄 Navidad<small>compra y menús</small></h1>
+<div class="bar"><b id="pb" style="width:0"></b></div><div class="cnt" id="pc"></div></header>
+<main>
+<nav><button data-tab="compra">🛒<br>Compra</button><button data-tab="n">🌟<br>Nochebuena</button><button data-tab="x">🎅<br>Navidad</button><button data-tab="g">🎁<br>Regalos</button></nav>
+<div id="v"></div>
+</main>
+<div id="dlg" hidden><div class="dbox"><p id="dm"></p><input type="text" id="di"><div class="dbt"><button class="btn s" id="dc">Cancelar</button><button class="btn" id="dok">Aceptar</button></div></div></div>
+<input type="file" id="file" accept="image/*" hidden>
+<script>
+const K='navidad-v1',$=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const CATS=['Ibéricos y quesos','Mariscos','Canapés y hojaldres','Para picar','Despensa','Bebidas','Postre','Ingredientes de menú','Otros'];
+const MN={n:'Nochebuena',x:'Navidad'};
+let S,tab='compra',hide=false,photos={},pickDish=null,editing=null;
+const DISHES=[
+['d1','n','Entrantes ibéricos y queso','Jamón, lomo, chorizo, espetec y queso para picar'],
+['d2','n','Mariscada','Gambas, cigalas, gambones, gulas y pulpo con patatas'],
+['d3','n','Canapés y tartaletas','Tartaletas con Philadelphia, salmón, bacalao ahumado, paté y más'],
+['d4','n','Hojaldres y brie con mermelada','Hojaldres rellenos y brie con mermelada, arándanos y pipas'],
+['d5','x','Solomillo de pavo','Para el día siguiente'],
+['d6','x','Rodaballo','Apuntado junto a la rosca'],
+['d7','x','Rosca de hojaldre','Canónigos, jamón, brie, hojaldre, tomate seco y crema balsámica']];
+const ITEMS=[
+['Ibéricos y quesos','Jamón','Ramón','d1'],['Ibéricos y quesos','Lomo','2 blísters · Mercadona','d1'],['Ibéricos y quesos','Chorizo','2 blísters · Mercadona','d1'],['Ibéricos y quesos','Espetec','1 · Mercadona','d1'],['Ibéricos y quesos','Queso Gran Capitán Family','2','d1'],
+['Mariscos','Gambas cocidas','1 caja','d2'],['Mariscos','Cigalas','2 por persona','d2'],['Mariscos','Gambones','1 caja · Mercadona','d2'],['Mariscos','Gulas','2 paquetes, más o menos','d2'],['Mariscos','Pulpo y patatas','','d2'],['Mariscos','Limones','muchos','d2'],
+['Canapés y hojaldres','Tartaletas','','d3'],['Canapés y hojaldres','Philadelphia','1','d3'],['Canapés y hojaldres','Salmón ahumado','1','d3'],['Canapés y hojaldres','Bacalao ahumado','1','d3'],['Canapés y hojaldres','Paté','1','d3'],['Canapés y hojaldres','Dátiles con bacon','1','d3'],['Canapés y hojaldres','Anchoas','1','d3'],['Canapés y hojaldres','Tomate cherry','','d3'],
+['Canapés y hojaldres','Hojaldre','2','d4'],['Canapés y hojaldres','Sésamo','1','d4'],['Canapés y hojaldres','Sobrasada','1','d4'],['Canapés y hojaldres','Queso normal','','d4'],['Canapés y hojaldres','Queso de cabra','1','d4'],['Canapés y hojaldres','Jamón serrano','','d4'],['Canapés y hojaldres','Brie','1','d4'],['Canapés y hojaldres','Mermelada','','d4'],['Canapés y hojaldres','Arándanos','','d4'],['Canapés y hojaldres','Pipas de calabaza','1','d4'],
+['Otros','Solomillo de pavo','Para el día siguiente','d5'],['Otros','Rodaballo','','d6'],['Canapés y hojaldres','Canónigos','','d7'],['Canapés y hojaldres','Tomate seco','','d7'],['Canapés y hojaldres','Crema balsámica','','d7'],
+['Para picar','Saladitos','',''],['Para picar','Picatostes','',''],['Para picar','Colines','1 · Mercadona',''],['Para picar','Aceitunas rosas','',''],['Para picar','Kikos','1',''],['Para picar','Palitos de brocheta','10',''],['Para picar','Croquetas','Lidl',''],['Para picar','Ensalada rosa','La de madre',''],
+['Despensa','Huevos','1',''],['Despensa','Maicena','1',''],['Despensa','Vasitos de chupito','40 (antes 20)',''],['Despensa','Pan','',''],['Despensa','Hielo','',''],
+['Bebidas','Fanta naranja','Latas',''],['Bebidas','Sidra','1',''],['Bebidas','Cava','1',''],['Bebidas','Helado de limón','2',''],['Bebidas','Mosto sin alcohol','2',''],['Bebidas','Mosto en botella','1 o 2',''],['Bebidas','Bombonchitos Fini','',''],['Bebidas','Café','',''],
+['Postre','Kinder Bueno mini','10',''],['Postre','Galleta Lotus','',''],['Postre','Nata para montar','',''],['Postre','Crema de avellanas','',''],['Postre','Bonitas Kinder','',''],['Postre','Mantequilla','','']];
+function seed(){return{dishes:DISHES.map(([id,menu,name,desc])=>({id,menu,name,desc})),items:ITEMS.map(([cat,text,note,dish])=>({id:uid(),cat,text,note,dish,done:false})),notes:''}}
+function load(){try{S=JSON.parse(localStorage.getItem(K))}catch(e){}if(!S)S=seed();if(!S.cats){S.cats=[...CATS];S.items.forEach(i=>{if(!S.cats.includes(i.cat))S.cats.push(i.cat)})}if(!S.gifts)S.gifts=['Familia Dani','Familia Esther','Amigos'].map(name=>({id:uid(),name,members:[]}))}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){alert('No se ha podido guardar. Revisa el espacio del navegador.')}}
+/* fotos en IndexedDB */
+const db=new Promise(r=>{try{const q=indexedDB.open('navidad',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
+async function idb(m,k,v){const d=await db;if(!d)return;return new Promise(r=>{const o=d.transaction('p',m==='get'?'readonly':'readwrite').objectStore('p');const q=m==='get'?o.get(k):m==='put'?o.put(v,k):o.delete(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r()})}
+function shrink(f){return new Promise(r=>{const fr=new FileReader();fr.onload=()=>{const i=new Image();i.onload=()=>{const s=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.75))};i.src=fr.result};fr.readAsDataURL(f)})}
+async function loadPhotos(){for(const d of S.dishes){const b=await idb('get',d.id);if(b)photos[d.id]=b}render()}
+/* vistas */
+const dishOf=id=>S.dishes.find(d=>d.id===id);
+function row(it,tag){const d=tag&&it.dish&&dishOf(it.dish);
+return `<li class="it ${it.done?'done':''}" data-id="${it.id}"><label><input type="checkbox" data-act="tog" ${it.done?'checked':''}><span class="tx">${esc(it.text)}</span></label>${d?`<span class="chip">🍽 ${esc(d.name)}</span>`:''}<button class="ic" data-act="ren" aria-label="Renombrar">✎</button><button class="ic" data-act="note" aria-label="Anotación">📝</button><button class="ic" data-act="del" aria-label="Borrar">×</button>${it.note?`<div class="nt">📝 ${esc(it.note)}</div>`:''}</li>`}
+function vCompra(){
+const cats=S.cats;
+let h=`<label class="hide"><input type="checkbox" id="hd" ${hide?'checked':''}> Ocultar comprados</label>`;
+for(const c of cats){const all=S.items.filter(i=>i.cat===c),its=all.filter(i=>!(hide&&i.done));if(!its.length&&hide&&all.length)continue;
+h+=`<section class="card" data-c="${esc(c)}"><h2>${esc(c)}<span>${all.filter(i=>i.done).length}/${all.length}<button class="ic" data-act="renc" aria-label="Renombrar sección">✎</button><button class="ic" data-act="delc" aria-label="Borrar sección">×</button></span></h2><ul>${its.map(i=>row(i,1)).join('')}</ul><form data-form="add" class="gen"><input type="text" name="t" placeholder="Añadir a ${esc(c)}" required><button class="btn">＋</button></form></section>`}
+h+=`<section class="card add"><h2>Nueva sección</h2><form data-form="cat"><input type="text" name="t" placeholder="Nombre de la sección" required><button class="btn">Crear</button></form></section>`;
+h+=`<section class="card"><h2>Notas generales</h2><textarea id="gn" rows="3" placeholder="Dónde has encontrado cada cosa, precios, recordatorios…">${esc(S.notes)}</textarea></section>`;
+return h}
+function vMenu(m){
+const ds=S.dishes.filter(d=>d.menu===m);
+let h=`<p class="tip">Los ingredientes de cada plato son los mismos de la lista de la compra: marcas uno y se marca en los dos sitios.</p>`;
+if(!ds.length)h+=`<section class="card"><p class="desc">Aún no hay platos en ${MN[m]}. Añade el primero abajo.</p></section>`;
+for(const d of ds){const its=S.items.filter(i=>i.dish===d.id);
+if(editing===d.id){h+=`<section class="card dish" data-d="${d.id}"><h2>Editar plato</h2><form data-form="dedit"><input type="text" name="n" value="${esc(d.name)}" required style="flex-basis:100%"><textarea name="d" rows="2" placeholder="Descripción del plato" style="flex-basis:100%">${esc(d.desc)}</textarea><textarea name="r" rows="9" placeholder="Receta: pasos, tiempos, temperatura…" style="flex-basis:100%">${esc(d.recipe||'')}</textarea><button class="btn">Guardar</button><button type="button" class="btn s" data-act="canc">Cancelar</button></form></section>`;continue}
+h+=`<section class="card dish" data-d="${d.id}"><h2>${esc(d.name)}<span>${its.filter(i=>i.done).length}/${its.length}</span></h2>
+${photos[d.id]?`<img class="pic" src="${photos[d.id]}" alt="${esc(d.name)}">`:`<div class="ph">Sin foto todavía</div>`}
+${d.desc?`<p class="desc">${esc(d.desc)}</p>`:''}
+${d.recipe?`<details class="rec"><summary>👩‍🍳 Receta</summary><div>${esc(d.recipe)}</div></details>`:''}
+<ul>${its.map(i=>row(i,0)).join('')}</ul>
+<form data-form="ing" class="gen"><input type="text" name="t" placeholder="Añadir ingrediente" required><button class="btn">＋</button></form>
+<div class="acts"><button class="btn s" data-act="photo">📷 ${photos[d.id]?'Cambiar foto':'Subir foto'}</button>${photos[d.id]?'<button class="btn s" data-act="nophoto">Quitar foto</button>':''}<button class="btn s" data-act="edit">✎ Editar plato y receta</button><button class="btn s" data-act="move">Pasar a ${MN[m==='n'?'x':'n']}</button><button class="btn s" data-act="deld">Borrar plato</button></div></section>`}
+h+=`<section class="card add"><h2>Nuevo plato de ${MN[m]}</h2><form data-form="dish"><input type="text" name="n" placeholder="Nombre del plato" required><textarea name="d" rows="2" placeholder="Descripción" style="flex-basis:100%"></textarea><textarea name="r" rows="4" placeholder="Receta (opcional)" style="flex-basis:100%"></textarea><button class="btn">Crear plato</button></form></section>`;
+return h}
+function vRegalos(){
+const all=S.gifts.flatMap(g=>g.members);
+let h=`<p class="tip">${all.filter(m=>m.done).length} de ${all.length} regalos resueltos. Marca la casilla cuando esté listo y usa 📝 para el estado: qué regalar, comprar, a la espera…</p>`;
+for(const g of S.gifts){h+=`<section class="card" data-g="${g.id}"><h2>${esc(g.name)}<span>${g.members.filter(m=>m.done).length}/${g.members.length}<button class="ic" data-act="reng" aria-label="Renombrar apartado">✎</button><button class="ic" data-act="delg" aria-label="Borrar apartado">×</button></span></h2><ul>${g.members.map(m=>`<li class="it ${m.done?'done':''}" data-m="${m.id}"><label><input type="checkbox" data-act="mtog" ${m.done?'checked':''}><span class="tx">${esc(m.name)}</span></label><button class="ic" data-act="renm" aria-label="Renombrar">✎</button><button class="ic" data-act="notem" aria-label="Anotación">📝</button><button class="ic" data-act="delm" aria-label="Quitar">×</button>${m.note?`<div class="nt">🎁 ${esc(m.note)}</div>`:''}</li>`).join('')}</ul><form data-form="mem" class="gen"><input type="text" name="t" placeholder="Añadir persona a ${esc(g.name)}" required><button class="btn">＋</button></form></section>`}
+h+=`<section class="card add"><h2>Nuevo apartado</h2><form data-form="grp"><input type="text" name="t" placeholder="Nombre del apartado" required><button class="btn">Crear</button></form></section>`;
+return h}
+function render(){
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+const y=scrollY;$('#v').innerHTML=tab==='compra'?vCompra():tab==='g'?vRegalos():vMenu(tab);scrollTo(0,y);
+const t=S.items.length,d=S.items.filter(i=>i.done).length;
+$('#pb').style.width=(t?d/t*100:0)+'%';$('#pc').textContent=`${d} de ${t} comprados`}
+function ask(msg,def){return new Promise(r=>{const m=def!==undefined,i=$('#di');$('#dm').textContent=msg;i.hidden=!m;i.value=m?def:'';$('#dlg').hidden=false;if(m)i.focus();const end=v=>{$('#dlg').hidden=true;$('#dok').onclick=$('#dc').onclick=null;r(v)};$('#dok').onclick=()=>end(m?i.value:true);$('#dc').onclick=()=>end(m?null:false)})}
+/* eventos */
+document.addEventListener('click',async e=>{
+const tb=e.target.closest('[data-tab]');if(tb){tab=tb.dataset.tab;render();scrollTo(0,0);return}
+const a=e.target.closest('[data-act]');if(!a)return;
+const li=a.closest('.it'),it=li&&S.items.find(i=>i.id===li.dataset.id),dc=a.closest('.dish'),d=dc&&dishOf(dc.dataset.d),act=a.dataset.act,cc=a.closest('[data-c]'),c=cc&&cc.dataset.c,gc=a.closest('[data-g]'),g=gc&&S.gifts.find(x=>x.id===gc.dataset.g),m=g&&li&&g.members.find(x=>x.id===li.dataset.m);
+if(act==='tog'){it.done=a.checked}
+else if(act==='mtog'){m.done=a.checked}
+else if(act==='renm'){const n=await ask('Nombre',m.name);if(n===null||!n.trim())return;m.name=n.trim()}
+else if(act==='notem'){const n=await ask('Anotación (regalo, comprar, a la espera…)',m.note);if(n===null)return;m.note=n.trim()}
+else if(act==='delm'){if(!await ask('¿Quitar a "'+m.name+'"?'))return;g.members=g.members.filter(x=>x!==m)}
+else if(act==='reng'){const n=await ask('Nombre del apartado',g.name);if(n===null||!n.trim())return;g.name=n.trim()}
+else if(act==='delg'){if(!await ask('¿Borrar el apartado "'+g.name+'"'+(g.members.length?' y sus '+g.members.length+' personas?':'?')))return;S.gifts=S.gifts.filter(x=>x!==g)}
+else if(act==='ren'){const n=await ask('Nombre',it.text);if(n===null||!n.trim())return;it.text=n.trim()}
+else if(act==='renc'){const n=await ask('Nombre de la sección',c);if(n===null)return;const t=n.trim();if(!t||t===c||S.cats.includes(t))return;S.cats=S.cats.map(x=>x===c?t:x);S.items.forEach(i=>{if(i.cat===c)i.cat=t})}
+else if(act==='delc'){const n=S.items.filter(i=>i.cat===c).length;if(!await ask('¿Borrar la sección "'+c+'"'+(n?' y sus '+n+' productos?':'?')))return;S.items=S.items.filter(i=>i.cat!==c);S.cats=S.cats.filter(x=>x!==c)}
+else if(act==='note'){const n=await ask('Anotación (dónde lo has encontrado, cantidad, precio…)',it.note);if(n===null)return;it.note=n.trim()}
+else if(act==='del'){if(!await ask('¿Borrar "'+it.text+'"?'))return;S.items=S.items.filter(i=>i!==it)}
+else if(act==='photo'){pickDish=d.id;$('#file').value='';$('#file').click();return}
+else if(act==='nophoto'){await idb('del',d.id);delete photos[d.id]}
+else if(act==='edit'){editing=d.id}
+else if(act==='canc'){editing=null}
+else if(act==='move'){d.menu=d.menu==='n'?'x':'n'}
+else if(act==='deld'){if(!await ask('¿Borrar "'+d.name+'" y sus ingredientes?'))return;S.items=S.items.filter(i=>i.dish!==d.id);S.dishes=S.dishes.filter(x=>x!==d);await idb('del',d.id);delete photos[d.id]}
+save();render()});
+document.addEventListener('change',e=>{if(e.target.id==='hd'){hide=e.target.checked;render()}});
+document.addEventListener('input',e=>{if(e.target.id==='gn'){S.notes=e.target.value;save()}});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f)),k=f.dataset.form;
+if(k==='add')S.items.push({id:uid(),cat:f.closest('[data-c]').dataset.c,text:v.t.trim(),note:'',dish:'',done:false});
+if(k==='mem'){const g=S.gifts.find(x=>x.id===f.closest('[data-g]').dataset.g);g.members.push({id:uid(),name:v.t.trim(),note:'',done:false})}if(k==='grp')S.gifts.push({id:uid(),name:v.t.trim(),members:[]});if(k==='dedit'){const d=dishOf(f.closest('.dish').dataset.d);d.name=v.n.trim()||d.name;d.desc=(v.d||'').trim();d.recipe=(v.r||'').trim();editing=null}if(k==='cat'&&!S.cats.includes(v.t.trim()))S.cats.push(v.t.trim());if(k==='ing'){if(!S.cats.includes('Ingredientes de menú'))S.cats.push('Ingredientes de menú');const d=dishOf(f.closest('.dish').dataset.d);S.items.push({id:uid(),cat:'Ingredientes de menú',text:v.t.trim(),note:'',dish:d.id,done:false})}
+if(k==='dish')S.dishes.push({id:uid(),menu:tab,name:v.n.trim(),desc:(v.d||'').trim(),recipe:(v.r||'').trim()});
+save();render()});
+$('#file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f||!pickDish)return;const b=await shrink(f);await idb('put',pickDish,b);photos[pickDish]=b;render()});
+/* nieve */
+$('#snow').innerHTML=Array.from({length:16},(_,i)=>`<i style="left:${i*6.4+Math.random()*4}%;font-size:${10+Math.random()*12}px;animation-duration:${9+Math.random()*10}s;animation-delay:-${Math.random()*14}s">❄</i>`).join('');
+load();render();loadPhotos();
+</script></body></html>
